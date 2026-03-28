@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: gestor-estudos-cs
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_ID
+        sync: false
+      - key: WEBHOOK_VERIFY_TOKEN
+        value: cs_gestor_estudos_2026
+      - key: DB_PATH
+        value: /app/data/gestor_estudos.db
+    disk:
+      name: data
+      mountPath: /app/data
+      sizeGB: 1
+    healthCheckPath: /
